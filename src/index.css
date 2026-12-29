@@ -1,1 +1,41 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #101010;
+  --color-paper: #F1EFE8;
+  --color-gold: #C4A373;
+  --color-graphite: #292929;
+  --color-muted: #B5B2AA;
+
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background-color: #101010;
+  color: #F1EFE8;
+  font-family: "Inter Variable", sans-serif;
+}
+
+::selection {
+  background-color: #C4A373;
+  color: #101010;
+}
+
+:focus-visible {
+  outline: 2px solid #C4A373;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
