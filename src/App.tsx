@@ -3,6 +3,8 @@ import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Music from "./sections/Music";
 import Experience from "./sections/Experience";
+import Booking from "./sections/Booking";
+import Footer from "./sections/Footer";
 
 function App() {
   return (
@@ -14,7 +16,10 @@ function App() {
         <About />
         <Music />
         <Experience />
+        <Booking />
       </main>
+
+      <Footer />
     </>
   );
 }
