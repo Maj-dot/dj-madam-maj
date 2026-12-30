@@ -1,3 +1,5 @@
+import PerformanceGallery from "../components/PerformanceGallery"
+
 const experiences = [
   {
     category: "Nightlife & Events",
@@ -6,6 +8,7 @@ const experiences = [
       "R Wynwood",
       "4 West Lounge",
       "WuLou Lounge",
+      "Boston Black Pride",
     ],
   },
   {
@@ -68,6 +71,8 @@ export default function Experience() {
           ))}
 
         </div>
+
+        <PerformanceGallery />
 
         <div className="mt-10 border-t border-black/20 pt-8">
           <p className="font-mono text-xs uppercase tracking-widest text-black/60">

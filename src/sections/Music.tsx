@@ -41,6 +41,13 @@ export default function Music() {
               <p>Saturday · 1–2 PM</p>
               <p>Wednesday Lunch Mix Recap · 12–1 PM</p>
             </div>
+
+            <img
+              src="/images/madam-maj-radio-promo.jpeg"
+              alt="The Majur Mix Alert radio show promotional artwork"
+              loading="lazy"
+              className="mt-6 w-36 border border-ink/20"
+            />
           </div>
 
           <a

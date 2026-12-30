@@ -4,7 +4,7 @@ export const artist = {
   location: "Brooklyn, New York",
   email: "majur@djmadammaj.com",
   website: "https://djmadammaj.com",
-  heroImage: "",
+  heroImage: "/images/madam-maj-hero.jpeg",
   socialLinks: {
     soundcloud: "https://soundcloud.com/djmadam_maj",
     instagram: "https://www.instagram.com/djmadam_maj/",

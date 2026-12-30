@@ -9,15 +9,16 @@ const labelStyles = "flex flex-col gap-2 text-sm font-medium";
 export default function Booking() {
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [emailStatus, setEmailStatus] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
-    const get = (name: string) =>
-      String(formData.get(name) ?? "").trim();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
-    const subject = `DJ Booking Inquiry - ${get("eventType")}`;
+    const get = (name: string) => String(formData.get(name) ?? "").trim();
 
     const body = [
       "Hi Maj,",
@@ -37,13 +38,50 @@ export default function Booking() {
     ].join("\n");
 
     setDraft(body);
-    setStatus(
-      "Your inquiry is ready. Send it through your email app to complete your request."
-    );
 
-    window.location.href =
-      `mailto:${artist.email}?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
+    // Netlify Forms requires a hosted deployment.
+    if (
+      import.meta.env.DEV ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1"
+    ) {
+      setStatus("Local test complete. Live submissions require deployment.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setStatus("Sending your inquiry...");
+
+    const submission = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+      submission.append(key, String(value));
+    });
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: submission.toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      setStatus("Your booking inquiry has been received. I'll be in touch!");
+
+      form.reset();
+      setDraft("");
+    } catch {
+      setStatus(
+        "Unable to send your inquiry. Please use the copy option and email me directly.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   async function copyInquiry() {
@@ -51,7 +89,7 @@ export default function Booking() {
       await navigator.clipboard.writeText(draft);
       setStatus("Inquiry copied. Paste it into your email.");
     } catch {
-      setStatus("Unable to copy. Please use the direct email link.");
+      setStatus("Unable to copy. Please use the booking email address above.");
     }
   }
 
@@ -74,32 +112,61 @@ export default function Booking() {
         </h2>
 
         <p className="mt-8 max-w-md text-xl leading-relaxed">
-          Planning an event? Let's talk about the music,
-          the energy and what you have in mind.
+          Planning an event? Let's talk about the music, the energy and what you
+          have in mind.
         </p>
 
         <p className="mt-4 max-w-md leading-relaxed text-muted">
-          Available for nightlife, residencies, festivals,
-          brand activations, private events and creative
-          collaborations.
+          Available for nightlife, residencies, festivals, brand activations,
+          private events and creative collaborations.
         </p>
 
-        <a
-          href={`mailto:${artist.email}`}
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(artist.email);
+              setEmailStatus("Email address copied!");
+            } catch {
+              setEmailStatus("Please copy the email address manually.");
+            }
+          }}
           className="mt-8 inline-block break-all border-b border-gold pb-2 text-gold hover:text-paper"
         >
-          {artist.email} ↗
-        </a>
+          {artist.email} · Copy
+        </button>
+
+        <p role="status" className="mt-2 text-xs text-muted">
+          {emailStatus}
+        </p>
 
         <p className="mt-5 font-mono text-xs uppercase text-muted">
           NYC based · Available for travel
         </p>
+
+        <img
+        src="/images/madam-maj-boston-pride-mic.webp"
+        alt="DJ Madam Maj engaging the crowd on the microphone at Boston Black Pride"
+        loading="lazy"
+        className="mt-8 w-full max-w-72"
+        />
       </div>
 
       <form
+        name="booking"
+        method="POST"
         onSubmit={handleSubmit}
         className="space-y-5 border border-white/15 p-6 md:p-8"
       >
+        <input type="hidden" name="form-name" value="booking" />
+
+        <div hidden>
+          <label>
+            Leave this empty:
+            <input name="bot-field" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+
         <div className="grid gap-5 sm:grid-cols-2">
           <label className={labelStyles}>
             Name *
@@ -132,7 +199,9 @@ export default function Booking() {
               defaultValue=""
               required
             >
-              <option value="" disabled>Select event type</option>
+              <option value="" disabled>
+                Select event type
+              </option>
               <option>Nightlife / Club</option>
               <option>Brand Activation</option>
               <option>Corporate Event</option>
@@ -209,14 +278,13 @@ export default function Booking() {
 
         <button
           type="submit"
-          className="w-full bg-gold px-6 py-4 text-sm font-semibold text-ink transition-colors hover:bg-paper"
+          className="w-full bg-gold px-6 py-4 text-sm font-semibold text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Prepare Booking Inquiry ↗
+          {isSubmitting ? "Sending..." : "Send Booking Inquiry ↗"}
         </button>
 
         <p className="text-xs leading-relaxed text-muted">
-          This opens a draft in your email app.
-          Your inquiry is not sent automatically.
+          Your information will be used to respond to your booking inquiry.
         </p>
 
         {draft && (

@@ -30,6 +30,12 @@ export default function About() {
             <br />
             MUSIC.
           </h2>
+          <img
+            src="/images/madam-maj-portrait-editorial.jpg"
+            alt="DJ Madam Maj smiling in a green bucket hat"
+            loading="lazy"
+            className="mt-8 aspect-4/5 w-full max-w-80 object-cover object-top"
+          />
         </div>
 
         <div className="max-w-xl">
