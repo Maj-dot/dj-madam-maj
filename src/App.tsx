@@ -1,13 +1,27 @@
-import './App.css'
+import Navbar from "./components/Navbar";
+import Hero from "./sections/Hero";
+import About from "./sections/About";
+import Music from "./sections/Music";
+import Experience from "./sections/Experience";
+import Booking from "./sections/Booking";
+import Footer from "./sections/Footer";
 
 function App() {
   return (
-    <main className="min-h-screen bg-[#101010] flex items-center justify-center">
-      <h1 className="text-6xl font-bold text-[#C4A373]">
-        DJ MADAM MAJ.
-      </h1>
-    </main>
-  )
+    <>
+      <Navbar />
+
+      <main>
+        <Hero />
+        <About />
+        <Music />
+        <Experience />
+        <Booking />
+      </main>
+
+      <Footer />
+    </>
+  );
 }
 
-export default App
+export default App;

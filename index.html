@@ -2,11 +2,68 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta name="theme-color" content="#101010" />
+
+    <title>DJ Madam Maj | NYC Open-Format DJ</title>
+
+    <meta
+      name="description"
+      content="DJ Madam Maj is a Brooklyn-based open-format DJ blending music, people and culture. Available for nightlife, festivals, brand activations, private events and creative collaborations."
+    />
+
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:title"
+      content="DJ Madam Maj | NYC Open-Format DJ"
+    />
+
+    <meta
+      property="og:description"
+      content="Brooklyn energy. No genre boundaries."
+    />
+
+    <meta
+      property="og:url"
+      content="https://djmadammaj.com/"
+    />
+
+    <meta
+      property="og:image"
+      content="https://djmadammaj.com/images/madam-maj-hero.jpeg"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dj-madam-maj</title>
   </head>
+
   <body>
+    <form
+      name="booking"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="booking" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" />
+      <input name="eventType" />
+      <input name="date" />
+      <input name="location" />
+      <input name="duration" />
+      <input name="equipment" />
+      <input name="budget" />
+      <textarea name="details"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
